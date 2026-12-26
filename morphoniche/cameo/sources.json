@@ -1,0 +1,72 @@
+{
+  "Sample2": {
+    "cell_feature_matrix.h5": {
+      "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM7780nnn/GSM7780155/suppl/GSM7780155_Xenium_V1_FFPE_Preview_Human_Breast_Cancer_Sample_2_outs.zip",
+      "entry": "cell_feature_matrix.h5",
+      "sha256": "1d44e3bd0a13cf08421dbb367831e5e73e27a210e8db2dc44f23285b05e37672",
+      "size": 7407201
+    },
+    "cells.csv.gz": {
+      "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM7780nnn/GSM7780155/suppl/GSM7780155_Xenium_V1_FFPE_Preview_Human_Breast_Cancer_Sample_2_outs.zip",
+      "entry": "cells.csv.gz",
+      "sha256": "d596d5231c1a2ece4df3bb9ebb941de841ada6779e4a4ca384c601e2a62a5d4c",
+      "size": 6950936
+    }
+  },
+  "IDC": {
+    "cell_feature_matrix.h5": {
+      "url": "https://s3-us-west-2.amazonaws.com/10x.files/samples/xenium/1.0.2/Xenium_V1_FFPE_Human_Breast_IDC/Xenium_V1_FFPE_Human_Breast_IDC_outs.zip",
+      "entry": "cell_feature_matrix.h5",
+      "sha256": "759decadb69975f5c6be4cf3e5429eeba2e28c64f426b48f3d5915a740d90df2",
+      "size": 30438424
+    },
+    "cells.csv.gz": {
+      "url": "https://s3-us-west-2.amazonaws.com/10x.files/samples/xenium/1.0.2/Xenium_V1_FFPE_Human_Breast_IDC/Xenium_V1_FFPE_Human_Breast_IDC_outs.zip",
+      "entry": "cells.csv.gz",
+      "sha256": "d0752dca9d3d79c5083cf61ee2a5de76619c8f90c5ff80eb1c092ff3a831aa78",
+      "size": 25248726
+    }
+  },
+  "ILC": {
+    "cell_feature_matrix.h5": {
+      "url": "https://s3-us-west-2.amazonaws.com/10x.files/samples/xenium/1.0.2/Xenium_V1_FFPE_Human_Breast_ILC/Xenium_V1_FFPE_Human_Breast_ILC_outs.zip",
+      "entry": "cell_feature_matrix.h5",
+      "sha256": "a687aeecb625f26b3a613110d499d8682d7bcd915eafe03c0d11660e56f8e6bd",
+      "size": 17613473
+    },
+    "cells.csv.gz": {
+      "url": "https://s3-us-west-2.amazonaws.com/10x.files/samples/xenium/1.0.2/Xenium_V1_FFPE_Human_Breast_ILC/Xenium_V1_FFPE_Human_Breast_ILC_outs.zip",
+      "entry": "cells.csv.gz",
+      "sha256": "60512904f9e4de044689fd77a1d68ef157ae0adbc1ef44682dd3895ea4179982",
+      "size": 15387337
+    }
+  },
+  "IDC_With_Addon": {
+    "cell_feature_matrix.h5": {
+      "url": "https://s3-us-west-2.amazonaws.com/10x.files/samples/xenium/1.0.2/Xenium_V1_FFPE_Human_Breast_IDC_With_Addon/Xenium_V1_FFPE_Human_Breast_IDC_With_Addon_outs.zip",
+      "entry": "cell_feature_matrix.h5",
+      "sha256": "6ea77264e312ce03d39199e62fd664e98c06890dad02ba3821c7f69f763b497a",
+      "size": 37462732
+    },
+    "cells.csv.gz": {
+      "url": "https://s3-us-west-2.amazonaws.com/10x.files/samples/xenium/1.0.2/Xenium_V1_FFPE_Human_Breast_IDC_With_Addon/Xenium_V1_FFPE_Human_Breast_IDC_With_Addon_outs.zip",
+      "entry": "cells.csv.gz",
+      "sha256": "c9dfcce32d0b3ea4c30ff1de7022e41ad593b9ddb0d7f0dcf761de86e759d424",
+      "size": 25405694
+    }
+  },
+  "ILC_With_Addon": {
+    "cell_feature_matrix.h5": {
+      "url": "https://s3-us-west-2.amazonaws.com/10x.files/samples/xenium/1.0.2/Xenium_V1_FFPE_Human_Breast_ILC_With_Addon/Xenium_V1_FFPE_Human_Breast_ILC_With_Addon_outs.zip",
+      "entry": "cell_feature_matrix.h5",
+      "sha256": "35f0212f6007e6fec07c2cea11a38d8bacc0e05b7d3a28c82da471a1291d76e1",
+      "size": 21570220
+    },
+    "cells.csv.gz": {
+      "url": "https://s3-us-west-2.amazonaws.com/10x.files/samples/xenium/1.0.2/Xenium_V1_FFPE_Human_Breast_ILC_With_Addon/Xenium_V1_FFPE_Human_Breast_ILC_With_Addon_outs.zip",
+      "entry": "cells.csv.gz",
+      "sha256": "7eb4bbbb7a6be4cef05313ca049b295c57898c3284678ca792c4e5c0555f1feb",
+      "size": 15914133
+    }
+  }
+}

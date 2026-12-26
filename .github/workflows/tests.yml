@@ -1,0 +1,52 @@
+name: Research checks
+on: [push, pull_request]
+permissions:
+  contents: read
+env:
+  OPENBLAS_NUM_THREADS: "1"
+  OMP_NUM_THREADS: "1"
+  MKL_NUM_THREADS: "1"
+  HF_HUB_OFFLINE: "1"
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: python -m pip install .
+      - run: python tools/review.py
+      - run: python -m unittest discover -s tests -p test_release.py
+      - run: python tools/draw.py && git diff --exit-code docs/transfer.svg
+      - name: Check installed package outside the source tree
+        working-directory: ${{ runner.temp }}
+        run: python -m morphoniche verify && python -m morphoniche demo
+  research:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: python -m pip install '.[research]'
+      - run: python -m unittest discover -s tests -p test_panels.py
+      - run: python -m unittest discover -s tests -p test_ensemble.py
+      - run: python -m unittest discover -s tests -p test_transfer.py
+  vision:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install torch==2.11.0 --index-url https://download.pytorch.org/whl/cpu
+      - run: python -m pip install '.[vision]'
+      - run: python -m unittest discover -s tests -p test_gates.py
+      - run: python -c "from morphoniche.vision import transfer, repeat, reload"

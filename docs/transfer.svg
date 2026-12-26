@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 252" role="img" aria-labelledby="title desc">
+  <title id="title">Relative change in error from adding 10% H&amp;E</title>
+  <desc id="desc">MAE falls in development and rises in the external cohort.</desc>
+  <rect width="800" height="252" fill="#f7f6f1"/>
+  <g font-family="system-ui, sans-serif" fill="#1c333c">
+    <text x="30" y="39" font-size="23" font-weight="650">What changes when H&amp;E gets 10% of the prediction?</text>
+    <text x="30" y="69" font-size="16">Patient-balanced MAE relative to genes alone</text>
+    <path d="M370 93 V209" stroke="#66777d" stroke-width="1.5"/>
+    <path d="M158 123 H742 M158 183 H742" stroke="#d5dbd9" stroke-dasharray="3 4"/>
+
+    <text x="30" y="129" font-size="18" font-weight="600">CAMEO</text>
+    <path d="M370 123 H297.33" stroke="#086b65" stroke-width="9"/>
+    <circle cx="297.33" cy="123" r="8" fill="#086b65"/>
+    <text x="281.33" y="129" fill="#086b65" font-size="19" font-weight="700" text-anchor="end">-1.37%</text>
+    <text x="30" y="189" font-size="18" font-weight="600">GSE311609</text>
+    <path d="M370 183 H662.94" stroke="#af401c" stroke-width="9"/>
+    <circle cx="662.94" cy="183" r="8" fill="#af401c"/>
+    <text x="678.94" y="189" fill="#af401c" font-size="19" font-weight="700" text-anchor="start">+5.53%</text>
+    <g font-size="14" fill="#435860">
+      <text x="158" y="232">Lower error</text>
+      <text x="370" y="232" text-anchor="middle">0%</text>
+      <text x="742" y="232" text-anchor="end">Higher error</text>
+    </g>
+  </g>
+</svg>

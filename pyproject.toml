@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "morphoniche-fm"
+version = "0.1.0"
+description = "Does histology improve spatial marker prediction in unseen patients?"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = ["numpy>=2.4.4,<2.5"]
+
+[project.optional-dependencies]
+research = [
+    "numpy==2.4.6", "pyarrow==26.0.1", "pillow==13.0.0", "h5py==3.16.0",
+    "pandas==3.1.2", "aicspylibczi==4.0.1", "imagecodecs==2026.3.6",
+    "opencv-python-headless==5.1.0.95", "openslide-bin==4.0.1.2",
+    "openslide-python==1.4.7", "scipy==1.17.1", "shapely==2.2.0",
+    "tifffile==2026.3.3",
+]
+vision = [
+    "numpy==2.4.4", "pyarrow==23.0.1", "pillow==12.2.0", "h5py==3.16.0",
+    "torch==2.11.0", "transformers==4.48.3", "huggingface-hub==0.28.1",
+    "regex==2024.11.6", "safetensors==0.5.3", "tokenizers==0.21.4",
+]
+
+[tool.setuptools.packages.find]
+include = ["morphoniche*"]
+
+[tool.setuptools.package-data]
+morphoniche = ["benchmark.csv", "protocol.txt", "cameo/sources.json"]
