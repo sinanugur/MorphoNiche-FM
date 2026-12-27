@@ -18,6 +18,7 @@ FILES = {
     ".gitignore",
     ".github/workflows/tests.yml",
     "README.md",
+    "LICENSE",
     "pyproject.toml",
     "docs/model-card.md",
     "docs/study.md",

@@ -30,7 +30,7 @@ No trained predictor is distributed. Fitting requires the source data. The optio
 
 Review the source terms and obtain access directly from the providers before running the full workflow. Keep downloaded content, images, matrices, embeddings, individual predictions, checkpoints, logs and rendered notebooks in private storage. The only benchmark table here summarizes cohorts. Sample labels in code are public dataset identifiers used to group slides or select scan regions.
 
-A code license has not been selected for this review version. Upstream datasets, models and software retain their own terms.
+The original code and notebook code are licensed under the [Apache License 2.0](../LICENSE). Upstream datasets, pretrained weights and third-party software retain their own terms. [CAMEO-Breast](https://huggingface.co/datasets/theislab/CAMEO-Breast) is distributed under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/).
 
 ## Limits
 
