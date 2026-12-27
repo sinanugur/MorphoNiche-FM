@@ -4,6 +4,14 @@
 
 I adapted DINOv2-Small with LoRA to test whether a matching hematoxylin and eosin (H&E) image adds predictive value to a panel of 69 genes in breast tissue. I held out entire patients so that sections from the same person always stayed together.
 
+<p align="center">
+  <img src="docs/he-low.jpg" width="32%" alt="Low magnification H&amp;E showing pink tissue, clusters of purple nuclei and fat cells">
+  <img src="docs/he-intermediate.jpg" width="32%" alt="Intermediate magnification H&amp;E showing clusters of cells among pink collagen bundles">
+  <img src="docs/he-high.jpg" width="32%" alt="High magnification H&amp;E showing individual dark purple nuclei and surrounding tissue">
+</p>
+
+*Breast lobular carcinoma at [low](https://commons.wikimedia.org/wiki/File:Lobular_carcinoma_-_low_mag.jpg), [intermediate](https://commons.wikimedia.org/wiki/File:Lobular_carcinoma_-_intermed_mag.jpg) and [high](https://commons.wikimedia.org/wiki/File:Lobular_carcinoma_-_high_mag.jpg) magnification. These illustrative H&E images by Nephron ([CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/)) were not used for training or evaluation.*
+
 Giving the image 10% of the prediction reduced mean absolute error (MAE) by **1.37%** across four CAMEO patients. I kept that weight fixed for GSE311609. **MAE rose by 5.53%**, with higher error in 11 of 13 external patients. The blend still ranked regions slightly better within sections on average.
 
 ![Adding 10% H&E reduced development MAE by 1.37% and increased external MAE by 5.53%.](docs/transfer.svg)

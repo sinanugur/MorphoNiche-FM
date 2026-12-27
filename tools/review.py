@@ -13,7 +13,15 @@ sys.path.insert(0, str(ROOT))
 
 from morphoniche.report import read_table
 
+# Only the three unmodified Wikimedia Commons thumbnails credited in the README.
+GALLERY = {
+    "docs/he-low.jpg": "c7863ebae66950cac7d72aee126f49ae1cad03a21a6f7ff3b462d9ccdcaa18e9",
+    "docs/he-intermediate.jpg": "6ccbf9323ae0bb68632b12a0d9975bfb04f5ade7bc29a7595066915afa5af3af",
+    "docs/he-high.jpg": "43a485ce03513d135c7205c53a1b466e4cb6652b28516cb4fdbbc2a985c9da37",
+}
+
 FILES = {
+    *GALLERY,
     ".gitattributes",
     ".gitignore",
     ".github/workflows/tests.yml",
@@ -50,6 +58,10 @@ def git(*args):
 
 
 def inspect(name, raw):
+    if name in GALLERY:
+        if hashlib.sha256(raw).hexdigest() != GALLERY[name]:
+            raise ValueError(f"Unverified gallery image {name}")
+        return
     if name not in FILES and not SOURCE.fullmatch(name):
         raise ValueError(f"Unreviewed path {name}")
     if len(raw) > 65536 or b"\x00" in raw:
@@ -92,6 +104,8 @@ def inspect(name, raw):
                 raise ValueError("Unexpected graphics element")
             if any(k.endswith("href") or k.startswith("on") for k in node.attrib):
                 raise ValueError("Unexpected link or event handler")
+    if name == "README.md" and re.findall(r'<img src="([^"]+)"', text) != list(GALLERY):
+        raise ValueError("Check README gallery paths and magnification order")
     if name.endswith(".md"):
         for dest in re.findall(r"\]\(([^)]+)\)", text):
             if dest.startswith("https://"):
