@@ -13,11 +13,11 @@ sys.path.insert(0, str(ROOT))
 
 from morphoniche.report import read_table
 
-# Only the three unmodified Wikimedia Commons thumbnails credited in the README.
+# Exact crops of the public 10x IDC slide, independently checked in verify_gallery.py.
 GALLERY = {
-    "docs/he-low.jpg": "c7863ebae66950cac7d72aee126f49ae1cad03a21a6f7ff3b462d9ccdcaa18e9",
-    "docs/he-intermediate.jpg": "6ccbf9323ae0bb68632b12a0d9975bfb04f5ade7bc29a7595066915afa5af3af",
-    "docs/he-high.jpg": "43a485ce03513d135c7205c53a1b466e4cb6652b28516cb4fdbbc2a985c9da37",
+    "docs/he-a.png": "13d22a2faffacbe49c1e99b87379d9aa202a134fc6ca2a6d54fe6c630968565c",
+    "docs/he-b.png": "b02894f3f60e36bc83f9a2eb359bac2fe73455d9f4d6e5edd9adfa6dc080e966",
+    "docs/he-c.png": "55e8ccb1a3a99244be8973adf6f1fb1585596b38238352313fef74563ba8d763",
 }
 
 FILES = {
@@ -38,6 +38,7 @@ FILES = {
     "notebooks/calibration.ipynb",
     "tools/draw.py",
     "tools/review.py",
+    "tools/verify_gallery.py",
 }
 SOURCE = re.compile(
     r"(?:morphoniche/(?:(?:vision|external|cameo)/)?[a-z_]+|tests/test_[a-z_]+)\.py"
@@ -104,8 +105,10 @@ def inspect(name, raw):
                 raise ValueError("Unexpected graphics element")
             if any(k.endswith("href") or k.startswith("on") for k in node.attrib):
                 raise ValueError("Unexpected link or event handler")
-    if name == "README.md" and re.findall(r'<img src="([^"]+)"', text) != list(GALLERY):
-        raise ValueError("Check README gallery paths and magnification order")
+    if name == "README.md" and re.findall(r"!\[[^\]]*\]\(([^)]+\.png)\)", text) != list(
+        GALLERY
+    ):
+        raise ValueError("Check README gallery paths and field order")
     if name.endswith(".md"):
         for dest in re.findall(r"\]\(([^)]+)\)", text):
             if dest.startswith("https://"):

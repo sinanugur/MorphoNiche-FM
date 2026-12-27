@@ -11,9 +11,9 @@
 !/docs/
 !/docs/*.md
 !/docs/transfer.svg
-!/docs/he-low.jpg
-!/docs/he-intermediate.jpg
-!/docs/he-high.jpg
+!/docs/he-a.png
+!/docs/he-b.png
+!/docs/he-c.png
 !/notebooks/
 !/notebooks/calibration.ipynb
 !/tools/

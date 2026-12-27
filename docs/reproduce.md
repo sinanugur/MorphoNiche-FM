@@ -99,3 +99,18 @@ python tools/review.py
 ```
 
 The last command runs in a Git checkout and checks indexed content. Stage intended edits before running it. New paths are ignored by default. Review the staged diff manually as well. The automated checks cannot decide whether a free-text passage contains sensitive information. Do not publish the work directory or add notebook outputs.
+
+## Check the three H&E fields
+
+The source is [FFPE Human Breast with Pre-designed Panel](https://www.10xgenomics.com/datasets/ffpe-human-breast-with-pre-designed-panel-1-standard), a Xenium In Situ Gene Expression dataset analyzed with Xenium Onboard Analysis 1.0.2, 10x Genomics (January 22, 2023). The example images and measurements are shared under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). I cropped three fields from the registered IDC slide and saved the native RGB values as lossless PNGs. I summed the three marker counts over whole cells whose polygons intersect each field.
+
+I matched these locations to development patches from CAMEO-Breast slide `TENX95`. All 280 gene totals and the number of intersecting cells agreed in each example. The public crops are from the original 10x slide. The processed CAMEO images differ slightly in pixel values. The examples were selected to illustrate the target range and do not estimate performance.
+
+To check the public examples independently, use the analysis environment from step 2. Download the [registered H&E OME-TIFF](https://cf.10xgenomics.com/samples/xenium/1.0.2/Xenium_V1_FFPE_Human_Breast_IDC/Xenium_V1_FFPE_Human_Breast_IDC_he_image.ome.tif) and the [IDC output bundle](https://s3-us-west-2.amazonaws.com/10x.files/samples/xenium/1.0.2/Xenium_V1_FFPE_Human_Breast_IDC/Xenium_V1_FFPE_Human_Breast_IDC_outs.zip). Place the TIFF, `cell_boundaries.parquet` and `cell_feature_matrix.h5` in `.work/idc`. No CAMEO access or GPU is needed for this check.
+
+```bash
+.analysis/bin/python tools/verify_gallery.py \
+  .work/idc/Xenium_V1_FFPE_Human_Breast_IDC_he_image.ome.tif .work/idc
+```
+
+The [verification script](../tools/verify_gallery.py) reads the native slide tiles, compares every RGB value with the README images, intersects polygons and checks the marker counts against the source matrix. Coordinates are zero-based top-left pixels.

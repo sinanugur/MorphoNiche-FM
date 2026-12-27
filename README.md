@@ -4,13 +4,20 @@
 
 I adapted DINOv2-Small with LoRA to test whether a matching hematoxylin and eosin (H&E) image adds predictive value to a panel of 69 genes in breast tissue. I held out entire patients so that sections from the same person always stayed together.
 
-<p align="center">
-  <img src="docs/he-low.jpg" width="32%" alt="Low magnification H&amp;E showing pink tissue, clusters of purple nuclei and fat cells">
-  <img src="docs/he-intermediate.jpg" width="32%" alt="Intermediate magnification H&amp;E showing clusters of cells among pink collagen bundles">
-  <img src="docs/he-high.jpg" width="32%" alt="High magnification H&amp;E showing individual dark purple nuclei and surrounding tissue">
-</p>
+### What is the model predicting?
 
-*Breast lobular carcinoma at [low](https://commons.wikimedia.org/wiki/File:Lobular_carcinoma_-_low_mag.jpg), [intermediate](https://commons.wikimedia.org/wiki/File:Lobular_carcinoma_-_intermed_mag.jpg) and [high](https://commons.wikimedia.org/wiki/File:Lobular_carcinoma_-_high_mag.jpg) magnification. These illustrative H&E images by Nephron ([CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/)) were not used for training or evaluation.*
+These three 47.6 µm squares come from the same breast section. I selected them to show a range of **measured** T-cell marker scores. The model has to estimate that score without seeing CD3E, CD3G or TRAC.
+
+| A · 0.000 | B · 0.376 | C · 1.522 |
+|:---:|:---:|:---:|
+| ![H&E field A with elongated purple nuclei in pink tissue](docs/he-a.png) | ![H&E field B with closely grouped rounded nuclei](docs/he-b.png) | ![H&E field C with small dark nuclei in pink tissue](docs/he-c.png) |
+| 0 transcripts · 31 cells | 16 transcripts · 35 cells | 111 transcripts · 31 cells |
+
+For field C, the three genes contribute 111 transcripts across 31 intersecting cells. The target is `log1p(111 / 31) = 1.522`. Fields A and C have the same cell count but very different marker scores.
+
+*I cropped the registered H&E slide from [10x Genomics](https://www.10xgenomics.com/datasets/ffpe-human-breast-with-pre-designed-panel-1-standard) ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)) at locations matched to CAMEO-Breast. [Verify the pixels and counts](docs/reproduce.md#check-the-three-he-fields).*
+
+### How well did it transfer?
 
 Giving the image 10% of the prediction reduced mean absolute error (MAE) by **1.37%** across four CAMEO patients. I kept that weight fixed for GSE311609. **MAE rose by 5.53%**, with higher error in 11 of 13 external patients. The blend still ranked regions slightly better within sections on average.
 
@@ -70,7 +77,7 @@ Four development patients leave a lot of room for one patient to drive a result.
 
 I used [CAMEO-Breast](https://huggingface.co/datasets/theislab/CAMEO-Breast) from [Kuijs et al.](https://arxiv.org/abs/2611.30601), based on the breast tissue study by [Janesick et al.](https://www.nature.com/articles/s41467-023-43458-x). The dataset is distributed under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). The external benchmark uses the breast sections of [GSE311609](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE311609). The image encoder starts from [DINOv2-Small](https://huggingface.co/facebook/dinov2-small).
 
-The repository contains source code, public reference identifiers and cohort-level results. Obtain the original data and pretrained backbone separately under their respective access terms. [Access and reuse notes](docs/model-card.md#access-and-reuse)
+The repository contains source code, public reference identifiers, three public 10x fields and cohort-level benchmark results. Obtain the original data and pretrained backbone separately under their respective access terms. [Access and reuse notes](docs/model-card.md#access-and-reuse)
 
 ## License
 

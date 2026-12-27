@@ -24,6 +24,7 @@ No trained predictor is distributed. Fitting requires the source data. The optio
 | Input | Where to obtain it | What is retained in this repository |
 |---|---|---|
 | CAMEO-Breast | [Dataset access page](https://huggingface.co/datasets/theislab/CAMEO-Breast) · [Published grouping, Appendix I, Table 3](https://arxiv.org/html/2611.30601v2#A9) | Revision, public slide labels, grouping rules and slide totals for verification |
+| README examples | [10x Genomics, FFPE Human Breast with Pre-designed Panel](https://www.10xgenomics.com/datasets/ffpe-human-breast-with-pre-designed-panel-1-standard) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | Three 224 × 224 crops of the registered IDC slide and their measured marker totals |
 | Gene-order references | [Janesick replicates](https://huggingface.co/datasets/Shaow/humanbreast_xenium_janesick) · [GEO and 10x sources](../morphoniche/cameo/sources.json) | URLs and checksums for the reference files |
 | External breast sections | [GSE311609](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE311609) · [Associated study](https://www.nature.com/articles/s41592-026-03089-8) | Accession, selection logic, registration settings and a combined download fingerprint |
 | Vision backbone | [DINOv2-Small model card](https://huggingface.co/facebook/dinov2-small) | Revision and weight checksum |
